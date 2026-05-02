@@ -338,6 +338,20 @@ export default function Home() {
             </div>
             <form id="bookingForm" onSubmit={handleSubmit}>
               <label>
+                期望日期
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                期望时段
+                <select name="time" required defaultValue="">
+                  <option value="">请选择</option>
+                  <option>10:00 - 12:00</option>
+                  <option>13:00 - 15:00</option>
+                  <option>15:00 - 17:00</option>
+                  <option>18:00 - 20:00</option>
+                </select>
+              </label>
+              <label>
                 家长姓名
                 <input name="name" type="text" placeholder="例如：李女士" required />
               </label>
@@ -363,20 +377,6 @@ export default function Home() {
                   <option>皮毛养护洗</option>
                   <option>精修造型</option>
                   <option>到店评估后决定</option>
-                </select>
-              </label>
-              <label>
-                期望日期
-                <input name="date" type="date" required />
-              </label>
-              <label>
-                期望时段
-                <select name="time" required defaultValue="">
-                  <option value="">请选择</option>
-                  <option>10:00 - 12:00</option>
-                  <option>13:00 - 15:00</option>
-                  <option>15:00 - 17:00</option>
-                  <option>18:00 - 20:00</option>
                 </select>
               </label>
               <label className="full">

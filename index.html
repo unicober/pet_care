@@ -189,6 +189,18 @@
       gap: 14px;
     }
 
+    .hero-actions .btn.secondary {
+      background: var(--teal);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 12px 24px rgba(31, 138, 131, .28);
+    }
+
+    .hero-actions .btn.secondary:hover {
+      background: #18756f;
+      box-shadow: 0 16px 30px rgba(31, 138, 131, .32);
+    }
+
     .hero-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1040,6 +1052,20 @@
         </div>
         <form id="bookingForm">
           <label>
+            期望日期
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            期望时段
+            <select name="time" required>
+              <option value="">请选择</option>
+              <option>10:00 - 12:00</option>
+              <option>13:00 - 15:00</option>
+              <option>15:00 - 17:00</option>
+              <option>18:00 - 20:00</option>
+            </select>
+          </label>
+          <label>
             家长姓名
             <input name="name" type="text" placeholder="例如：李女士" required>
           </label>
@@ -1065,20 +1091,6 @@
               <option>皮毛养护洗</option>
               <option>精修造型</option>
               <option>到店评估后决定</option>
-            </select>
-          </label>
-          <label>
-            期望日期
-            <input name="date" type="date" required>
-          </label>
-          <label>
-            期望时段
-            <select name="time" required>
-              <option value="">请选择</option>
-              <option>10:00 - 12:00</option>
-              <option>13:00 - 15:00</option>
-              <option>15:00 - 17:00</option>
-              <option>18:00 - 20:00</option>
             </select>
           </label>
           <label class="full">
