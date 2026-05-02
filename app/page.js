@@ -92,7 +92,35 @@ const reviews = [
     quote: "造型不是模板化剪短，会先沟通脸型和身体比例。比熊剪完很精神，照片也好看。",
     author: "布丁家长 · 比熊",
   },
+  {
+    quote: "预约前会问清楚皮肤情况，到店又重新检查了一遍。洗护记录写得很细，回家照着护理很省心。",
+    author: "豆包家长 · 贵宾",
+  },
+  {
+    quote: "我们家边牧毛量大，以前洗完总有结。这次梳得很透，吹干后没有潮味，摸起来很轻松。",
+    author: "可乐家长 · 边牧",
+  },
+  {
+    quote: "老年犬腿脚不太好，工作人员全程托着抱着，节奏很慢。洗完精神状态稳定，没有应激。",
+    author: "团团家长 · 博美",
+  },
+  {
+    quote: "耳朵和脚趾缝处理得很干净，还会提醒哪些地方近期要观察。不是只把毛洗香就结束。",
+    author: "年糕家长 · 雪纳瑞",
+  },
+  {
+    quote: "接送很准时，到店照片和完成照都会同步。对上班族很友好，价格和服务内容也讲得清楚。",
+    author: "小栗家长 · 布偶",
+  },
 ];
+
+const reviewStats = {
+  average: "4.9",
+  count: "268",
+  label: "客户平均评分",
+};
+
+const reviewLoop = [...reviews, ...reviews];
 
 export default function Home() {
   const [activeProcessSlide, setActiveProcessSlide] = useState(0);
@@ -303,15 +331,22 @@ export default function Home() {
               <h2>被回头客记住的细节</h2>
               <p>我们重视洗护效果，也重视宠物在过程中是否被耐心对待。</p>
             </div>
+            <div className="review-summary" aria-label={`${reviewStats.label} ${reviewStats.average} 分，共 ${reviewStats.count} 条反馈`}>
+              <strong>{reviewStats.average}</strong>
+              <span>{reviewStats.label}</span>
+              <small>{reviewStats.count} 条真实反馈</small>
+            </div>
           </div>
-          <div className="cards">
-            {reviews.map((review) => (
-              <article className="card" key={review.author}>
-                <div className="stars">★★★★★</div>
+          <div className="review-carousel" aria-label="客户评价轮播">
+            <div className="review-track">
+            {reviewLoop.map((review, index) => (
+              <article className="card review-card" key={`${review.author}-${index}`}>
+                <div className="stars" aria-label="五星评价">★★★★★</div>
                 <p className="quote">{review.quote}</p>
                 <div className="author">{review.author}</div>
               </article>
             ))}
+            </div>
           </div>
         </section>
 

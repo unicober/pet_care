@@ -497,6 +497,7 @@
     .reviews {
       background: #173033;
       color: #fff;
+      overflow: hidden;
     }
 
     .reviews .section-head p {
@@ -507,6 +508,60 @@
       background: rgba(255, 255, 255, .08);
       border-color: rgba(255, 255, 255, .14);
       box-shadow: none;
+    }
+
+    .review-summary {
+      flex: 0 0 auto;
+      min-width: 178px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .08);
+      text-align: right;
+    }
+
+    .review-summary strong {
+      display: block;
+      color: var(--yellow);
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .review-summary span,
+    .review-summary small {
+      display: block;
+      color: rgba(255, 255, 255, .74);
+      font-size: 13px;
+    }
+
+    .review-summary span {
+      margin-top: 6px;
+      font-weight: 800;
+    }
+
+    .review-carousel {
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .review-track {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      animation: review-scroll 34s linear infinite;
+    }
+
+    .review-carousel:hover .review-track {
+      animation-play-state: paused;
+    }
+
+    .review-card {
+      flex: 0 0 360px;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
     }
 
     .stars {
@@ -521,8 +576,19 @@
     }
 
     .author {
+      margin-top: auto;
       color: rgba(255, 255, 255, .62);
       font-size: 14px;
+    }
+
+    @keyframes review-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 9px));
+      }
     }
 
     .booking {
@@ -804,6 +870,16 @@
         display: block;
       }
 
+      .review-summary {
+        width: fit-content;
+        margin-top: 18px;
+        text-align: left;
+      }
+
+      .review-card {
+        flex-basis: min(82vw, 340px);
+      }
+
       .process-carousel {
         min-height: 340px;
       }
@@ -1010,23 +1086,95 @@
           <h2>被回头客记住的细节</h2>
           <p>我们重视洗护效果，也重视宠物在过程中是否被耐心对待。</p>
         </div>
+        <div class="review-summary" aria-label="客户平均评分 4.9 分，共 268 条反馈">
+          <strong>4.9</strong>
+          <span>客户平均评分</span>
+          <small>268 条真实反馈</small>
+        </div>
       </div>
-      <div class="cards">
-        <article class="card">
+      <div class="review-carousel" aria-label="客户评价轮播">
+        <div class="review-track">
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">我家柯基很怕吹风，店员会分段休息，还拍视频同步状态。洗完毛很蓬，脚底也修得干净。</p>
+          <div class="author">麦麦家长 · 柯基</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">猫咪第一次出门洗澡，本来很担心。到店先让它适应环境，整个过程比想象中平稳。</p>
+          <div class="author">奶盖家长 · 英短</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">造型不是模板化剪短，会先沟通脸型和身体比例。比熊剪完很精神，照片也好看。</p>
+          <div class="author">布丁家长 · 比熊</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">预约前会问清楚皮肤情况，到店又重新检查了一遍。洗护记录写得很细，回家照着护理很省心。</p>
+          <div class="author">豆包家长 · 贵宾</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">我们家边牧毛量大，以前洗完总有结。这次梳得很透，吹干后没有潮味，摸起来很轻松。</p>
+          <div class="author">可乐家长 · 边牧</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">老年犬腿脚不太好，工作人员全程托着抱着，节奏很慢。洗完精神状态稳定，没有应激。</p>
+          <div class="author">团团家长 · 博美</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">耳朵和脚趾缝处理得很干净，还会提醒哪些地方近期要观察。不是只把毛洗香就结束。</p>
+          <div class="author">年糕家长 · 雪纳瑞</div>
+        </article>
+        <article class="card review-card">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">接送很准时，到店照片和完成照都会同步。对上班族很友好，价格和服务内容也讲得清楚。</p>
+          <div class="author">小栗家长 · 布偶</div>
+        </article>
+        <article class="card review-card" aria-hidden="true">
           <div class="stars">★★★★★</div>
           <p class="quote">我家柯基很怕吹风，店员会分段休息，还拍视频同步状态。洗完毛很蓬，脚底也修得干净。</p>
           <div class="author">麦麦家长 · 柯基</div>
         </article>
-        <article class="card">
+        <article class="card review-card" aria-hidden="true">
           <div class="stars">★★★★★</div>
           <p class="quote">猫咪第一次出门洗澡，本来很担心。到店先让它适应环境，整个过程比想象中平稳。</p>
           <div class="author">奶盖家长 · 英短</div>
         </article>
-        <article class="card">
+        <article class="card review-card" aria-hidden="true">
           <div class="stars">★★★★★</div>
           <p class="quote">造型不是模板化剪短，会先沟通脸型和身体比例。比熊剪完很精神，照片也好看。</p>
           <div class="author">布丁家长 · 比熊</div>
         </article>
+        <article class="card review-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">预约前会问清楚皮肤情况，到店又重新检查了一遍。洗护记录写得很细，回家照着护理很省心。</p>
+          <div class="author">豆包家长 · 贵宾</div>
+        </article>
+        <article class="card review-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">我们家边牧毛量大，以前洗完总有结。这次梳得很透，吹干后没有潮味，摸起来很轻松。</p>
+          <div class="author">可乐家长 · 边牧</div>
+        </article>
+        <article class="card review-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">老年犬腿脚不太好，工作人员全程托着抱着，节奏很慢。洗完精神状态稳定，没有应激。</p>
+          <div class="author">团团家长 · 博美</div>
+        </article>
+        <article class="card review-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">耳朵和脚趾缝处理得很干净，还会提醒哪些地方近期要观察。不是只把毛洗香就结束。</p>
+          <div class="author">年糕家长 · 雪纳瑞</div>
+        </article>
+        <article class="card review-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote">接送很准时，到店照片和完成照都会同步。对上班族很友好，价格和服务内容也讲得清楚。</p>
+          <div class="author">小栗家长 · 布偶</div>
+        </article>
+        </div>
       </div>
     </section>
 

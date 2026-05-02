@@ -490,6 +490,7 @@
     .reviews {
       background: #173033;
       color: #fff;
+      overflow: hidden;
     }
 
     .reviews .section-head p {
@@ -500,6 +501,60 @@
       background: rgba(255, 255, 255, .08);
       border-color: rgba(255, 255, 255, .14);
       box-shadow: none;
+    }
+
+    .review-summary {
+      flex: 0 0 auto;
+      min-width: 178px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .08);
+      text-align: right;
+    }
+
+    .review-summary strong {
+      display: block;
+      color: var(--yellow);
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .review-summary span,
+    .review-summary small {
+      display: block;
+      color: rgba(255, 255, 255, .74);
+      font-size: 13px;
+    }
+
+    .review-summary span {
+      margin-top: 6px;
+      font-weight: 800;
+    }
+
+    .review-carousel {
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .review-track {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      animation: review-scroll 34s linear infinite;
+    }
+
+    .review-carousel:hover .review-track {
+      animation-play-state: paused;
+    }
+
+    .review-card {
+      flex: 0 0 360px;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
     }
 
     .stars {
@@ -514,8 +569,19 @@
     }
 
     .author {
+      margin-top: auto;
       color: rgba(255, 255, 255, .62);
       font-size: 14px;
+    }
+
+    @keyframes review-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 9px));
+      }
     }
 
     .booking {
@@ -795,6 +861,16 @@
 
       .section-head {
         display: block;
+      }
+
+      .review-summary {
+        width: fit-content;
+        margin-top: 18px;
+        text-align: left;
+      }
+
+      .review-card {
+        flex-basis: min(82vw, 340px);
       }
 
       .process-carousel {
