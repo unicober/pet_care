@@ -23,3 +23,6 @@ dev-server.log
 
 .idea/
 .vscode/
+
+# Local Netlify folder
+.netlify

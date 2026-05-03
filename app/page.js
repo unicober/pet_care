@@ -126,6 +126,8 @@ export default function Home() {
   const [activeProcessSlide, setActiveProcessSlide] = useState(0);
   const [selectedPlan, setSelectedPlan] = useState("");
   const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("预约信息已记录，门店会尽快联系确认。");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const toastTimer = useRef(null);
 
   useEffect(() => {
@@ -149,17 +151,43 @@ export default function Home() {
     document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setShowToast(true);
-    event.currentTarget.reset();
-    setSelectedPlan("");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    setIsSubmitting(true);
+    setShowToast(false);
 
     if (toastTimer.current) {
       window.clearTimeout(toastTimer.current);
     }
 
-    toastTimer.current = window.setTimeout(() => setShowToast(false), 3600);
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || "预约暂时提交失败，请稍后再试。");
+      }
+
+      setToastMessage("预约信息已记录，门店会尽快联系确认。");
+      setShowToast(true);
+      form.reset();
+      setSelectedPlan("");
+    } catch (error) {
+      setToastMessage(error.message);
+      setShowToast(true);
+    } finally {
+      setIsSubmitting(false);
+      toastTimer.current = window.setTimeout(() => setShowToast(false), 3600);
+    }
   };
 
   return (
@@ -419,10 +447,10 @@ export default function Home() {
                 <textarea name="note" placeholder="宠物年龄、体重、是否怕水、是否有皮肤问题等" />
               </label>
               <div className={`toast${showToast ? " show" : ""}`} id="toast">
-                预约信息已记录，门店会尽快联系确认。
+                {toastMessage}
               </div>
-              <button className="btn full" type="submit">
-                提交预约
+              <button className="btn full" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "提交中..." : "提交预约"}
               </button>
             </form>
           </div>
